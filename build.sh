@@ -106,6 +106,7 @@ fi
     --localstatedir "$docs_install_path/var"
     --sharedstatedir "$docs_install_path/var/lib"
     -Dwith-appletalk=true
+    -Dwith-docs=developer,html_manual,man,readmes
     -Dwith-docs-l10n=true
     -Dwith-docs-install-path="$docs_install_path"
     -Dwith-docs-only=true
