@@ -2,6 +2,17 @@
 
 Netatalk release announcements and other news.
 
+### Introducing the AFP Browser for Mac OS 9
+
+*13th of December 2026*
+
+Today we welcome a new member of the Netatalk project: The *AFP Browser* Chooser extension for Mac OS 9.
+This allows you to browse AFP-over-TCP servers (including Netatalk) on your local network
+that are advertised over Zeroconf (Bonjour). This removes the dependency on AppleTalk for service discovery
+on Mac OS 9.
+
+[AFP Browser (OS9) 1.0.0](https://github.com/Netatalk/AFPBrowserOS9)
+
 ### Netatalk 4.6.2 is available
 
 *8th of December 2026*
