@@ -37,7 +37,7 @@ DEVELOPER_SEARCH_GLOBS = (
     "docs/Roadmap.html",
     "docs/Testing.html",
     "docs/Work-with-Documentation.html",
-    "client/developer.html",
+    "client/manual/en/developer.html",
 )
 
 LOW_PRIORITY_SEARCH_WEIGHT = "0.3"

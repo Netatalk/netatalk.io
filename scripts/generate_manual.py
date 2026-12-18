@@ -1,5 +1,7 @@
 import os
 import re
+import shutil
+from pathlib import Path
 import markdown
 from markdown.extensions.toc import TocExtension
 
@@ -198,3 +200,8 @@ for file in sorted(os.listdir(client_manual_dir)):
         ))
 
     print(f"Converted: {output_path}")
+
+for folder in Path(client_manual_dir).rglob("images"):
+    if folder.is_dir():
+        target = Path(client_output_dir) / folder.relative_to(client_manual_dir)
+        shutil.copytree(folder, target, dirs_exist_ok=True)
