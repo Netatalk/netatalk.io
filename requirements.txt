@@ -1,5 +1,5 @@
 Markdown==3.11.4
-meson==1.12.1
+meson==1.13.1
 ninja==1.13.2
 # "extended" bundles CJK word segmentation, needed for the Japanese manual
 pagefind[extended]==1.6.0
