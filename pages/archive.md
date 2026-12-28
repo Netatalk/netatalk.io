@@ -1,6 +1,6 @@
-# News Archive
+# Netatalk News
 
-Netatalk release announcements and other news.
+Netatalk project announcements and other news.
 
 ### Introducing the AFP Browser for Mac OS 9
 

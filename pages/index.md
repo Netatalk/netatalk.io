@@ -1,73 +1,102 @@
-# Netatalk, Free and Open Source File Server
-
-Netatalk is a Free and Open Source file server that uses the AFP protocol.
-The Netatalk software runs on a UNIX-like operating system (such as Linux, *BSD or
-macOS) and allows any computer with an AFP client to easily connect with each other
-and share files on a local network or over the Internet.
-
-The Netatalk file server software is light-weight, performant, and portable.
-Conforming to the [Apple Filing
-Protocol](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/AFP/Introduction/Introduction.html#//apple_ref/doc/uid/TP40000854-CH1-SW1)
-specification, most macOS, Mac OS X, or Classic Mac OS system can connect to a Netatalk file server out of the box.
-
-Since its launch in 1990, Netatalk has been leveraged by universities, enterprises,
-and home users for collaboration and remote data backup on Macs.
-With Netatalk, any UNIX-like host is able to integrate seamlessly with networked
-macOS systems, act as centralized file storage, and provide data backup services.
-
-## Getting Started
-
-There are three ways to get started with Netatalk: Install a pre-built binary package,
-deploy a container image, or build the software yourself from source code.
-Knowledge of basic system administration is required, including installing packages,
-editing configuration files, and starting/stopping system services.
-
-### 📦 Install a binary package for your distribution
-
-Use your operating system's package manager to install the latest
-available *netatalk* package. This is the recommended option for most
-users.
-
-See [Repology](https://repology.org/project/netatalk/packages)
-for a list of known packages.
-
-### 🐳 Deploy a container image
-
-The project publishes images on [Docker Hub](https://hub.docker.com/r/netatalk/netatalk)
-and [GHCR](https://github.com/Netatalk/netatalk/pkgs/container/netatalk)
-that can be deployed with a container runtime such as docker or podman.
-
-Refer to the [container documentation](containers.html) for details on how to
-configure the container.
-
-### 🛠️ Build from source
-
-You want to build from source when neither of the previous options are
-feasible, or when you want to do a hardened Netatalk deployment with
-only a subset of features enabled.
-
-See the [getting started guide](/install.html) for instructions how to prepare the build environment,
-and read more about dependencoes in the [Netatalk manual](/manual/en/Installation.html).
-
-## How to Use
-
-By default, Netatalk shares the home directory of each authorized user,
-with a secure authentication method for modern AFP clients.
-It is recommended to start and stop the Netatalk AFP server through your operating systems's init system.
-
-If you need a different setup, for instance sharing a specific directory or allowing very old AFP clients access,
-you have to configure the host system and then restart Netatalk.
-Netatalk has a dizzying amount of options which can be daunting initially.
-The [Configuration](/manual/en/Configuration.html) chapter and
-[afp.conf](/manual/en/afp.conf.5.html) page in the Netatalk manual
-are good places to start.
-
-Once Netatalk is up and running, use an [AFP client to connect to the file server](https://netatalk.io/docs/Connect-to-AFP-Server).
-
-## Latest News
-
-NETATALK_NEWS
-
-## Older Stories
-
-See the [News Archive](/archive.html)
+<div class="landing">
+  <section class="landing-hero" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">Different machines.<br><em>Common ground.</em></h1>
+      <p class="hero-intro">Netatalk is free and open source, cross-platform file sharing with roots in the Mac ecosystem. Connect Linux, *BSD, macOS and classic Macs over AFP, the Apple Filing Protocol: run the server, use the client, or both.</p>
+      <div class="hero-actions">
+        <a class="landing-button primary" href="https://netatalk.io/manual/en/">Explore the Server <span aria-hidden="true">→</span></a>
+        <a class="landing-button secondary" href="https://netatalk.io/client/manual/en/">Explore the Client <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <img class="hero-art" src="https://netatalk.io/gfx/landing-hero.svg" width="640" height="560" alt="">
+  </section>
+  <div class="landing-paths">
+    <section class="path-card" aria-labelledby="server-title">
+      <div class="path-heading"><img src="https://netatalk.io/gfx/logo-mark.svg" width="48" height="48" alt=""><h2 id="server-title">Netatalk Server</h2></div>
+      <p>Share files from Linux, *BSD, macOS and other Unix-like systems. Supports Time Machine backups, Spotlight search, and AppleTalk for the oldest Macs.</p>
+      <div class="command-box">
+        <div class="command-top">
+          <label for="server-platform">Install on</label>
+          <select id="server-platform" data-command="server-command" data-guide="server-guide">
+            <option data-command="docker pull netatalk/netatalk" data-guide="https://netatalk.io/containers.html">Docker</option>
+            <option data-match="Macintosh" data-command="brew install netatalk" data-guide="https://netatalk.io/docs/Installing-Netatalk-on-macOS.html">macOS</option>
+            <option data-match="Debian" data-command="sudo apt install netatalk" data-guide="https://netatalk.io/docs/Installing-Netatalk-on-Debian-Linux.html">Debian</option>
+            <option data-match="Ubuntu" data-command="sudo apt install netatalk" data-guide="https://netatalk.io/docs/Installing-Netatalk-on-Ubuntu.html">Ubuntu</option>
+            <option data-match="Fedora" data-command="sudo dnf install netatalk" data-guide="https://netatalk.io/docs/Installing-Netatalk-on-Fedora-Linux.html">Fedora</option>
+            <option data-match="FreeBSD" data-command="sudo pkg install netatalk4" data-guide="https://netatalk.io/docs/Installing-Netatalk-on-FreeBSD.html">FreeBSD</option>
+            <option data-match="OpenBSD" data-command="doas pkg_add netatalk3" data-guide="https://netatalk.io/docs/Installing-Netatalk-on-OpenBSD.html">OpenBSD</option>
+          </select>
+        </div>
+        <div class="command-row"><span aria-hidden="true">$</span><code id="server-command">docker pull netatalk/netatalk</code><button type="button" data-copy="server-command" aria-label="Copy server install command">Copy</button></div>
+        <p>Next: <a id="server-guide" href="https://netatalk.io/containers.html">Docker setup guide</a>. Not listed? See <a href="https://netatalk.io/download.html">all downloads</a>.</p>
+      </div>
+      <ul class="path-links">
+        <li><a href="https://netatalk.io/docs/Getting-Started.html">Getting started with the server</a></li>
+        <li><a href="https://netatalk.io/manual/en/Configuration.html">Configuration</a></li>
+        <li><a href="https://netatalk.io/install.html">Build from source</a></li>
+      </ul>
+    </section>
+    <section class="path-card" aria-labelledby="client-title">
+      <div class="path-heading"><img src="https://netatalk.io/gfx/warp-mark.svg" width="48" height="48" alt=""><h2 id="client-title">Netatalk Client</h2></div>
+      <p>Mount AFP shares or browse them from the command line. Connects to Netatalk, older Macs, Time Capsules and other AFP devices from Linux, *BSD and macOS.</p>
+      <div class="command-box">
+        <div class="command-top">
+          <label for="client-platform">Install on</label>
+          <select id="client-platform" data-command="client-command">
+            <option data-match="Macintosh" data-command="sudo port install netatalk_client">macOS (MacPorts)</option>
+            <option data-match="Debian|Ubuntu|X11; Linux" data-command="sudo apt install netatalk-client">Debian / Ubuntu</option>
+            <option data-match="Fedora" data-command="sudo dnf install netatalk-client">Fedora</option>
+            <option data-match="FreeBSD" data-command="sudo pkg install netatalk-client">FreeBSD</option>
+            <option data-match="OpenBSD" data-command="doas pkg_add netatalk-client">OpenBSD</option>
+          </select>
+        </div>
+        <div class="command-row"><span aria-hidden="true">$</span><code id="client-command">sudo port install netatalk_client</code><button type="button" data-copy="client-command" aria-label="Copy client install command">Copy</button></div>
+        <p><strong>Work in progress:</strong> only MacPorts has a package so far, with more on the way. Until then, <a href="https://netatalk.io/client/manual/en/installation.html">build from source</a>.</p>
+      </div>
+      <ul class="path-links">
+        <li><a href="https://netatalk.io/client/manual/en/getting_started.html">Getting started with the client</a></li>
+        <li><a href="https://netatalk.io/client/manual/en/features.html">Features and compatibility</a></li>
+        <li><a href="https://netatalk.io/client/manual/en/installation.html">Build from source</a></li>
+      </ul>
+    </section>
+  </div>
+  <p class="landing-more">Around <a href="https://www.netatalk.org/">since 1990</a>, and still in active development. Read the <a href="https://netatalk.io/archive.html">latest news</a> or <a href="https://netatalk.io/contributing.html">get involved</a>.</p>
+</div>
+<script>
+(function () {
+  /* Preselect the option whose data-match fits the browser. Most Linux browsers
+     don't name the distribution; without a match the first option stays. */
+  document.querySelectorAll("select[data-command]").forEach(function (select) {
+    var command = document.getElementById(select.dataset.command);
+    var guide = document.getElementById(select.dataset.guide);
+    Array.from(select.options).forEach(function (option) {
+      var match = option.dataset.match;
+      if (match && new RegExp(match).test(navigator.userAgent)) option.selected = true;
+    });
+    function update() {
+      var option = select.selectedOptions[0];
+      command.textContent = option.dataset.command;
+      if (!guide) return;
+      guide.href = option.dataset.guide;
+      guide.textContent = option.text + " setup guide";
+    }
+    select.addEventListener("change", update);
+    update();
+  });
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    var code = document.getElementById(button.dataset.copy);
+    function report(text) {
+      button.textContent = text;
+      setTimeout(function () { button.textContent = "Copy"; }, 2000);
+    }
+    function selectText() {
+      window.getSelection().selectAllChildren(code);
+      report("Selected");
+    }
+    button.addEventListener("click", function () {
+      if (!navigator.clipboard) { selectText(); return; }
+      navigator.clipboard.writeText(code.textContent).then(function () { report("Copied"); }, selectText);
+    });
+  });
+})();
+</script>
